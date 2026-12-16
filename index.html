@@ -525,6 +525,21 @@ html.easy-read p,html.easy-read li{line-height:1.75}
       try{fetch('https://abacus.jasoncameron.dev/hit/lespaulmorgan-borninspace/visits',{keepalive:true}).catch(function(){});}catch(e){}
     })();
     </script>
+    <script>
+    /* Quiet hourly and daily visit counts, Eastern time, nothing shown on the page. Hourly key h-YYYYMMDD-HH, daily key d-YYYYMMDD. */
+    (function(){
+      if(location.protocol.indexOf('http')!==0)return;
+      try{
+        var p={};
+        new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});
+        var hh=p.hour==='24'?'00':p.hour;
+        var day=p.year+p.month+p.day;
+        var base='https://abacus.jasoncameron.dev/hit/lespaulmorgan-borninspace/';
+        try{fetch(base+'h-'+day+'-'+hh,{keepalive:true}).catch(function(){});}catch(e){}
+        try{fetch(base+'d-'+day,{keepalive:true}).catch(function(){});}catch(e){}
+      }catch(e){}
+    })();
+    </script>
     <p class="copyright-line" style="font-size:0.8em;margin-top:0.75rem">Copyright 2026 Les Paul Morgan. All rights reserved.</p>
   </div>
 </footer>

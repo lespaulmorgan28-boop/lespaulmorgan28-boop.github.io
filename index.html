@@ -37,6 +37,30 @@ html.easy-read body{background-image:none;background:#000}
 html.easy-read a{text-decoration:underline}
 html.easy-read p,html.easy-read li{line-height:1.75}
 @media (forced-colors:active){.easy-read-btn{border:2px solid ButtonText}}
+
+/* Born in Space Rock Jukebox */
+.juke{background:var(--elevated);border:2px solid var(--accent);border-radius:var(--radius);padding:1.5rem 1.6rem;max-width:46rem;margin-top:1.2rem}
+.juke h3{margin:0}
+.juke .juke-controls{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:1.2rem}
+.juke button{font-family:var(--font);cursor:pointer}
+.juke .juke-play{min-height:64px;min-width:10rem;padding:.4rem 2rem;border-radius:12px;font-weight:700;font-size:1.35rem;background:var(--accent);color:var(--bg);border:2px solid var(--accent)}
+.juke .juke-play:hover{background:#f3cc7e;border-color:#f3cc7e;box-shadow:0 0 22px rgba(232,180,100,.65)}
+.juke .juke-next{min-height:64px;padding:.4rem 1.6rem;border-radius:12px;font-weight:700;font-size:1.2rem;background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.juke .juke-next:hover{background:rgba(232,180,100,.16);color:var(--fg);box-shadow:0 0 22px rgba(232,180,100,.55)}
+.juke .juke-now{margin:1.1rem 0 0;font-weight:700;font-size:1.15rem;color:var(--fg);min-height:1.6em}
+.juke .juke-tracks-h{margin:1.4rem 0 0;font-weight:700;color:var(--accent)}
+.juke ol.juke-tracks{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.6rem}
+.juke .juke-track{display:flex;align-items:center;gap:.8rem;width:100%;min-height:56px;padding:.6rem 1rem;border-radius:12px;text-align:left;font-weight:700;font-size:1.1rem;background:var(--surface);color:var(--fg);border:2px solid var(--border)}
+.juke .juke-track:hover{border-color:var(--accent);box-shadow:0 0 16px rgba(232,180,100,.4)}
+.juke .juke-track[aria-current="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.juke .juke-num{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:2rem;height:2rem;border-radius:999px;border:2px solid currentColor;font-size:.95rem}
+.juke .juke-vol{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin-top:1.3rem}
+.juke .juke-vol label{font-weight:700}
+.juke .juke-vol input[type=range]{flex:1 1 12rem;min-width:10rem;min-height:44px;accent-color:var(--accent)}
+.juke .juke-credit{margin:1.2rem 0 0;font-size:.95rem;color:var(--muted)}
+.juke .juke-noscript{margin-top:1rem}
+.juke-jump{margin-top:1.2rem}
+@media (forced-colors:active){.juke .juke-play,.juke .juke-next,.juke .juke-track{border:2px solid ButtonText}}
 </style>
 </head>
 <body>
@@ -92,6 +116,7 @@ html.easy-read p,html.easy-read li{line-height:1.75}
       <div class="btns rise d2">
         <a class="btn" href="#dream-catchers">Dream Catchers</a>
         <a class="btn ghost" href="#born-in-space">Born in Space</a>
+        <a class="btn ghost" href="#jukebox-h">&#9835; Rock Jukebox</a>
       </div>
       <!-- Play a guitar moment: add a clearly labeled play/pause control here once a verified clip of Les playing exists. Never autoplay. Left out for now — no clean verified clip found yet (Feb 5, 2026 episode is talk through the end; 2013 "Rocking and Rapping" has no transcript to confirm a clip is him). -->
     </div>
@@ -490,7 +515,39 @@ html.easy-read p,html.easy-read li{line-height:1.75}
       <li><button type="button" aria-pressed="false" data-star="7" aria-label="Star 7, not lit"><span class="glyph" aria-hidden="true">★</span></button></li>
     </ul>
     <p class="fun-live" id="star-live" aria-live="polite">No stars are lit yet.</p>
-  </div>
+    <h3 id="jukebox-h" style="margin-top:2.5rem">Born in Space Rock Jukebox</h3>
+    <p>Free 70s-style melodic rock to listen to while you read this page. The music never starts by itself. Press <strong>Play</strong>, and it plays through all four songs and keeps looping until you press <strong>Pause</strong>. You can keep scrolling and reading while it plays.</p>
+    <div class="juke" id="jukebox" role="region" aria-labelledby="jukebox-h">
+      <span class="tag">Free music · Tap Play</span>
+      <div class="juke-controls">
+        <button type="button" class="juke-play" id="juke-play" aria-label="Play the jukebox"><span aria-hidden="true">&#9654;</span> Play</button>
+        <button type="button" class="juke-next" id="juke-next" aria-label="Next track"><span aria-hidden="true">&#9193;</span> Next Track</button>
+      </div>
+      <p class="juke-now" id="juke-now" aria-live="polite">Ready to play. Song 1 of 4: Med Tempo Rock.</p>
+      <p class="juke-tracks-h" id="juke-tracks-h">Pick a song</p>
+      <ol class="juke-tracks" aria-labelledby="juke-tracks-h">
+        <li><button type="button" class="juke-track" data-track="0" aria-current="true"><span class="juke-num" aria-hidden="true">1</span><span>Med Tempo Rock <span class="sr-only">(4 minutes 8 seconds)</span></span></button></li>
+        <li><button type="button" class="juke-track" data-track="1"><span class="juke-num" aria-hidden="true">2</span><span>Medium Rock <span class="sr-only">(3 minutes 54 seconds)</span></span></button></li>
+        <li><button type="button" class="juke-track" data-track="2"><span class="juke-num" aria-hidden="true">3</span><span>Redwood Highway <span class="sr-only">(1 minute 59 seconds)</span></span></button></li>
+        <li><button type="button" class="juke-track" data-track="3"><span class="juke-num" aria-hidden="true">4</span><span>Feel Good Rock <span class="sr-only">(2 minutes 12 seconds)</span></span></button></li>
+      </ol>
+      <div class="juke-vol">
+        <label for="juke-volume">Volume</label>
+        <input type="range" id="juke-volume" min="0" max="100" step="5" value="80">
+      </div>
+      <audio id="juke-audio" preload="none" src="audio/med-tempo-rock.mp3"></audio>
+      <noscript>
+        <div class="juke-noscript">
+          <p>Your browser has scripts turned off, so use these plain music players instead:</p>
+          <p>1. Med Tempo Rock<br><audio controls preload="none" src="audio/med-tempo-rock.mp3">Your browser cannot play this song.</audio></p>
+          <p>2. Medium Rock<br><audio controls preload="none" src="audio/medium-rock.mp3">Your browser cannot play this song.</audio></p>
+          <p>3. Redwood Highway<br><audio controls preload="none" src="audio/redwood-highway.mp3">Your browser cannot play this song.</audio></p>
+          <p>4. Feel Good Rock<br><audio controls preload="none" src="audio/feel-good-rock.mp3">Your browser cannot play this song.</audio></p>
+        </div>
+      </noscript>
+      <p class="juke-credit">Free Creative Commons 4.0 music by Jason Shaw on <a href="https://audionautix.com" target="_blank" rel="noopener noreferrer">Audionautix.com<span class="sr-only"> (opens in a new tab)</span></a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0<span class="sr-only"> (opens in a new tab)</span></a>. Feel Good Rock was re-saved at a smaller size.</p>
+    </div>
+</div>
 </section>
 
 <section id="chat" class="alt" aria-labelledby="chat-h">
@@ -628,6 +685,97 @@ html.easy-read p,html.easy-read li{line-height:1.75}
 function set(on){r.classList.toggle("easy-read",on);b.setAttribute("aria-pressed",on?"true":"false");try{localStorage.setItem("bis-easy-read",on?"1":"0")}catch(e){}}
 var saved=null;try{saved=localStorage.getItem("bis-easy-read")}catch(e){}
 set(saved==="1");b.addEventListener("click",function(){set(b.getAttribute("aria-pressed")!=="true")});})();
+</script>
+<script id="jukebox-js">
+/* Born in Space Rock Jukebox: never autoplays. Starts only when a visitor presses Play or a song button. */
+(function(){
+  var box=document.getElementById("jukebox");
+  var audio=document.getElementById("juke-audio");
+  if(!box||!audio)return;
+  var playBtn=document.getElementById("juke-play");
+  var nextBtn=document.getElementById("juke-next");
+  var now=document.getElementById("juke-now");
+  var vol=document.getElementById("juke-volume");
+  var trackBtns=box.querySelectorAll(".juke-track");
+  var tracks=[
+    {title:"Med Tempo Rock",src:"audio/med-tempo-rock.mp3"},
+    {title:"Medium Rock",src:"audio/medium-rock.mp3"},
+    {title:"Redwood Highway",src:"audio/redwood-highway.mp3"},
+    {title:"Feel Good Rock",src:"audio/feel-good-rock.mp3"}
+  ];
+  var current=0, started=false, advancing=false, wantPlay=false;
+  try{audio.volume=0.8;}catch(e){}
+  function label(i){return "Song "+(i+1)+" of "+tracks.length+": "+tracks[i].title;}
+  function mark(){
+    for(var i=0;i<trackBtns.length;i++){
+      if(i===current)trackBtns[i].setAttribute("aria-current","true");
+      else trackBtns[i].removeAttribute("aria-current");
+    }
+  }
+  function setPlayButton(playing){
+    playBtn.innerHTML=playing?'<span aria-hidden="true">&#10074;&#10074;</span> Pause':'<span aria-hidden="true">&#9654;</span> Play';
+    playBtn.setAttribute("aria-label",playing?"Pause the jukebox":"Play the jukebox");
+  }
+  function load(i){
+    current=(i+tracks.length)%tracks.length;
+    audio.src=tracks[current].src;
+    mark();
+  }
+  function play(){
+    wantPlay=true;
+    var p=audio.play();
+    if(p&&p.catch)p.catch(function(){
+      wantPlay=false;
+      setPlayButton(false);
+      now.textContent="Could not start "+tracks[current].title+". Press Play to try again, or pick another song.";
+    });
+  }
+  function goTo(i,autoplay){
+    load(i);
+    started=true;
+    if(autoplay){play();now.textContent="Now playing "+label(current)+"."; advancing=false;}
+    else{wantPlay=false;advancing=false;now.textContent="Ready to play. "+label(current)+". Press Play.";}
+  }
+  playBtn.addEventListener("click",function(){
+    if(!audio.paused){wantPlay=false;audio.pause();return;}
+    started=true;
+    play();
+  });
+  nextBtn.addEventListener("click",function(){
+    goTo(current+1, true);
+  });
+  for(var b=0;b<trackBtns.length;b++){
+    (function(btn){
+      btn.addEventListener("click",function(){
+        var i=parseInt(btn.getAttribute("data-track"),10)||0;
+        if(i===current&&!audio.paused)return;
+        goTo(i,true);
+      });
+    })(trackBtns[b]);
+  }
+  audio.addEventListener("play",function(){setPlayButton(true);advancing=false;});
+  audio.addEventListener("playing",function(){
+    setPlayButton(true);
+    now.textContent="Now playing "+label(current)+".";
+  });
+  audio.addEventListener("pause",function(){
+    if(advancing||audio.ended)return;
+    if(!wantPlay){setPlayButton(false);now.textContent="Paused. "+label(current)+". Press Play to keep listening.";}
+  });
+  audio.addEventListener("ended",function(){
+    advancing=true;
+    goTo(current+1,true);
+  });
+  audio.addEventListener("error",function(){
+    if(!started)return;
+    now.textContent="Sorry, "+tracks[current].title+" could not load. Press Next Track to try the next song.";
+    setPlayButton(false);
+  });
+  if(vol)vol.addEventListener("input",function(){
+    var v=parseInt(vol.value,10);
+    if(!isNaN(v))audio.volume=Math.max(0,Math.min(1,v/100));
+  });
+})();
 </script>
 </body>
 </html>

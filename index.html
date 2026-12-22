@@ -517,20 +517,26 @@ html.easy-read p,html.easy-read li{line-height:1.75}
     </ul>
     <p class="fun-live" id="star-live" aria-live="polite">No stars are lit yet.</p>
     <h3 id="jukebox-h" style="margin-top:2.5rem">Born in Space Rock Jukebox</h3>
-    <p>Free 70s-style melodic rock to listen to while you read this page. The music never starts by itself. Press <strong>Play</strong>, and it plays through all four songs and keeps looping until you press <strong>Pause</strong>. You can keep scrolling and reading while it plays.</p>
+    <p>Free 70s-style melodic rock to listen to while you read this page. The music never starts by itself. Press <strong>Play</strong>, and it plays through all ten songs and keeps looping until you press <strong>Pause</strong>. You can keep scrolling and reading while it plays.</p>
     <div class="juke" id="jukebox" role="region" aria-labelledby="jukebox-h">
       <span class="tag">Free music · Tap Play</span>
       <div class="juke-controls">
         <button type="button" class="juke-play" id="juke-play" aria-label="Play the jukebox"><span aria-hidden="true">&#9654;</span> Play</button>
         <button type="button" class="juke-next" id="juke-next" aria-label="Next track"><span aria-hidden="true">&#9193;</span> Next Track</button>
       </div>
-      <p class="juke-now" id="juke-now" aria-live="polite">Ready to play. Song 1 of 4: Med Tempo Rock.</p>
+      <p class="juke-now" id="juke-now" aria-live="polite">Ready to play. Song 1 of 10: Med Tempo Rock.</p>
       <p class="juke-tracks-h" id="juke-tracks-h">Pick a song</p>
       <ol class="juke-tracks" aria-labelledby="juke-tracks-h">
         <li><button type="button" class="juke-track" data-track="0" aria-current="true"><span class="juke-num" aria-hidden="true">1</span><span>Med Tempo Rock <span class="sr-only">(4 minutes 8 seconds)</span></span></button></li>
         <li><button type="button" class="juke-track" data-track="1"><span class="juke-num" aria-hidden="true">2</span><span>Medium Rock <span class="sr-only">(3 minutes 54 seconds)</span></span></button></li>
         <li><button type="button" class="juke-track" data-track="2"><span class="juke-num" aria-hidden="true">3</span><span>Redwood Highway <span class="sr-only">(1 minute 59 seconds)</span></span></button></li>
         <li><button type="button" class="juke-track" data-track="3"><span class="juke-num" aria-hidden="true">4</span><span>Feel Good Rock <span class="sr-only">(2 minutes 12 seconds)</span></span></button></li>
+        <li><button type="button" class="juke-track" data-track="4"><span class="juke-num" aria-hidden="true">5</span><span>Marathon Man <span class="sr-only">(2 minutes 25 seconds)</span></span></button></li>
+        <li><button type="button" class="juke-track" data-track="5"><span class="juke-num" aria-hidden="true">6</span><span>Dirt Road Traveler <span class="sr-only">(2 minutes 14 seconds)</span></span></button></li>
+        <li><button type="button" class="juke-track" data-track="6"><span class="juke-num" aria-hidden="true">7</span><span>Nickel Rock <span class="sr-only">(2 minutes 51 seconds)</span></span></button></li>
+        <li><button type="button" class="juke-track" data-track="7"><span class="juke-num" aria-hidden="true">8</span><span>Skinny Leonard <span class="sr-only">(2 minutes 43 seconds)</span></span></button></li>
+        <li><button type="button" class="juke-track" data-track="8"><span class="juke-num" aria-hidden="true">9</span><span>Yeah Yeah Yeah Long <span class="sr-only">(2 minutes 19 seconds)</span></span></button></li>
+        <li><button type="button" class="juke-track" data-track="9"><span class="juke-num" aria-hidden="true">10</span><span>Big Blues <span class="sr-only">(3 minutes 22 seconds)</span></span></button></li>
       </ol>
       <div class="juke-vol">
         <label for="juke-volume">Volume</label>
@@ -544,6 +550,12 @@ html.easy-read p,html.easy-read li{line-height:1.75}
           <p>2. Medium Rock<br><audio controls preload="none" src="audio/medium-rock.mp3">Your browser cannot play this song.</audio></p>
           <p>3. Redwood Highway<br><audio controls preload="none" src="audio/redwood-highway.mp3">Your browser cannot play this song.</audio></p>
           <p>4. Feel Good Rock<br><audio controls preload="none" src="audio/feel-good-rock.mp3">Your browser cannot play this song.</audio></p>
+          <p>5. Marathon Man<br><audio controls preload="none" src="audio/marathon-man.mp3">Your browser cannot play this song.</audio></p>
+          <p>6. Dirt Road Traveler<br><audio controls preload="none" src="audio/dirt-road-traveler.mp3">Your browser cannot play this song.</audio></p>
+          <p>7. Nickel Rock<br><audio controls preload="none" src="audio/nickel-rock.mp3">Your browser cannot play this song.</audio></p>
+          <p>8. Skinny Leonard<br><audio controls preload="none" src="audio/skinny-leonard.mp3">Your browser cannot play this song.</audio></p>
+          <p>9. Yeah Yeah Yeah Long<br><audio controls preload="none" src="audio/yeah-yeah-yeah-long.mp3">Your browser cannot play this song.</audio></p>
+          <p>10. Big Blues<br><audio controls preload="none" src="audio/big-blues.mp3">Your browser cannot play this song.</audio></p>
         </div>
       </noscript>
       <p class="juke-credit">Free Creative Commons 4.0 music by Jason Shaw on <a href="https://audionautix.com" target="_blank" rel="noopener noreferrer">Audionautix.com<span class="sr-only"> (opens in a new tab)</span></a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0<span class="sr-only"> (opens in a new tab)</span></a>. Feel Good Rock was re-saved at a smaller size.</p>
@@ -704,7 +716,13 @@ set(saved==="1");b.addEventListener("click",function(){set(b.getAttribute("aria-
     {title:"Med Tempo Rock",src:"audio/med-tempo-rock.mp3"},
     {title:"Medium Rock",src:"audio/medium-rock.mp3"},
     {title:"Redwood Highway",src:"audio/redwood-highway.mp3"},
-    {title:"Feel Good Rock",src:"audio/feel-good-rock.mp3"}
+    {title:"Feel Good Rock",src:"audio/feel-good-rock.mp3"},
+    {title:"Marathon Man",src:"audio/marathon-man.mp3"},
+    {title:"Dirt Road Traveler",src:"audio/dirt-road-traveler.mp3"},
+    {title:"Nickel Rock",src:"audio/nickel-rock.mp3"},
+    {title:"Skinny Leonard",src:"audio/skinny-leonard.mp3"},
+    {title:"Yeah Yeah Yeah Long",src:"audio/yeah-yeah-yeah-long.mp3"},
+    {title:"Big Blues",src:"audio/big-blues.mp3"}
   ];
   var current=0, started=false, advancing=false, wantPlay=false;
   try{audio.volume=0.8;}catch(e){}

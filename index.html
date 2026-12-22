@@ -63,6 +63,9 @@ html.easy-read p,html.easy-read li{line-height:1.75}
 .juke .juke-noscript{margin-top:1rem}
 .juke-jump{margin-top:1.2rem}
 @media (forced-colors:active){.juke .juke-play,.juke .juke-next,.juke .juke-track{border:2px solid ButtonText}}
+/* WCAG 2.1 AA keyboard focus & reduced-motion support */
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffd86b;outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -692,6 +695,9 @@ html.easy-read p,html.easy-read li{line-height:1.75}
       }catch(e){}
     })();
     </script>
+    <div id="accessibility-statement" style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.18);font-size:.9rem;line-height:1.55">
+      <p><strong>Accessibility Statement:</strong> Born in Space is designed with the WCAG 2.1 Level AA accessibility standard in mind — including high contrast, keyboard focus highlights, screen-reader landmarks, descriptive image text, reduced-motion support, and no auto-playing audio. Spoken radio episodes added here will include plain-text transcripts. If you ever run into an accessibility barrier, please let Les know in the <a href="#chat">Born in Space chat room</a>.</p>
+    </div>
     <p class="copyright-line" style="font-size:0.8em;margin-top:0.75rem">Copyright 2026 Les Paul Morgan. All rights reserved.</p>
   </div>
 </footer>

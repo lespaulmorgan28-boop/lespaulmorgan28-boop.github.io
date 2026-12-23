@@ -765,7 +765,18 @@ set(saved==="1");b.addEventListener("click",function(){set(b.getAttribute("aria-
     {title:"Closer to Jazz — Jazz",src:"audio/closer-to-jazz.mp3"},
     {title:"Running Waters — Acoustic",src:"audio/running-waters.mp3"}
   ];
-  var current=0, started=false, advancing=false, wantPlay=false;
+  var current=0, started=false, advancing=false, wantPlay=false, countedIdx=-1;
+  function trackPlay(i){
+    if(countedIdx===i)return;
+    countedIdx=i;
+    try{
+      if(window.goatcounter&&typeof window.goatcounter.count==="function"){
+        var t=tracks[i];
+        var slug=t.src.replace(/^audio\//,"").replace(/\.mp3$/i,"");
+        window.goatcounter.count({path:"jukebox/"+slug,title:"Jukebox: "+t.title,event:true});
+      }
+    }catch(e){}
+  }
   try{audio.volume=0.8;}catch(e){}
   function label(i){return "Song "+(i+1)+" of "+tracks.length+": "+tracks[i].title;}
   function mark(){
@@ -780,6 +791,7 @@ set(saved==="1");b.addEventListener("click",function(){set(b.getAttribute("aria-
   }
   function load(i){
     current=(i+tracks.length)%tracks.length;
+    countedIdx=-1;
     audio.src=tracks[current].src;
     mark();
   }
@@ -819,6 +831,7 @@ set(saved==="1");b.addEventListener("click",function(){set(b.getAttribute("aria-
   audio.addEventListener("playing",function(){
     setPlayButton(true);
     now.textContent="Now playing "+label(current)+".";
+    trackPlay(current);
   });
   audio.addEventListener("pause",function(){
     if(advancing||audio.ended)return;

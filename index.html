@@ -68,6 +68,15 @@ html.easy-read p,html.easy-read li{line-height:1.75}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffd86b;outline-offset:3px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
+<style id="rock-back-to-you-css">
+/* Featured music video: Rock Back to You (added Dec 22 2026) */
+.rby-card{display:grid;gap:1.6rem;align-items:center;background:var(--elevated);border:2px solid var(--accent);border-radius:var(--radius);padding:1.5rem;margin-top:1.4rem;max-width:58rem}
+.rby-card video{display:block;width:100%;max-width:340px;aspect-ratio:9/16;height:auto;margin:0 auto;border-radius:12px;border:2px solid var(--accent);background:#000;object-fit:contain}
+.rby-caption{font-size:1.2rem;line-height:1.6;color:var(--fg);margin:0}
+.rby-note{color:var(--muted);margin:.8rem 0 0}
+@media (min-width:760px){.rby-card{grid-template-columns:340px 1fr;padding:1.8rem 2rem;gap:2.2rem}}
+@media (forced-colors:active){.rby-card,.rby-card video{border:2px solid ButtonText}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -83,6 +92,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
     <button type="button" id="easy-read-toggle" class="easy-read-btn" aria-pressed="false">Easy reading<span class="sr-only">: larger text and stronger colors</span></button>
     <nav class="primary" aria-label="On this page">
       <ul>
+        <li><a href="#rock-back-to-you">Music Video</a></li>
         <li><a href="#dream-catchers">Dream Catchers</a></li>
         <li><a href="#born-in-space">Born in Space</a></li>
         <li><a href="#who-i-am">Who I am</a></li>
@@ -120,11 +130,33 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
       <p class="tagline rise d2">All of my life I have looked to the Heavens just like I was Born in Space.</p>
       <p class="lead rise d2">Two-time ruptured brain aneurysm survivor. Radio host. Musician. Still here.</p>
       <div class="btns rise d2">
+        <a class="btn" href="#rock-back-to-you">&#9654; Rock Back to You Music Video</a>
         <a class="btn" href="#dream-catchers">Dream Catchers</a>
         <a class="btn ghost" href="#born-in-space">Born in Space</a>
         <a class="btn ghost" href="#jukebox-h">&#9835; Jukebox</a>
       </div>
       <!-- Play a guitar moment: add a clearly labeled play/pause control here once a verified clip of Les playing exists. Never autoplay. Left out for now — no clean verified clip found yet (Feb 5, 2026 episode is talk through the end; 2013 "Rocking and Rapping" has no transcript to confirm a clip is him). -->
+    </div>
+  </div>
+</section>
+
+<section id="rock-back-to-you" class="alt" aria-labelledby="rby-h">
+  <div class="wrap">
+    <p class="eyebrow">Featured music video</p>
+    <h2 id="rby-h">Rock Back to You — Music Video</h2>
+    <div class="rby-card">
+      <video controls playsinline preload="metadata" poster="media/rock-back-to-you-cover.jpg" width="1080" height="1920" aria-label="Rock Back to You music video by Les Paul Morgan, 45 seconds">
+        <source src="media/rock-back-to-you.mp4" type="video/mp4">
+        <p>Your browser cannot play this video. <a href="media/rock-back-to-you.mp4">Open the Rock Back to You video file</a> instead.</p>
+      </video>
+      <div>
+        <p class="rby-caption">Les Paul Morgan, brain aneurysm and brain injury survivor, created &ldquo;Rock Back to You&rdquo; for you. Join us on Dream Catchers live on Born in Space Radio.</p>
+        <p class="rby-note">Press the play button on the video to watch. It is about 45 seconds long and never starts on its own.</p>
+        <div class="btns">
+          <a class="btn" href="https://x.com/i/status/2135563427275768085" target="_blank" rel="noopener noreferrer">View &amp; Share on X<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn ghost" href="#jukebox-h">&#9835; Go to the Jukebox</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>

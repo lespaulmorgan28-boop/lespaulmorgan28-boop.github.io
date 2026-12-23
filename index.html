@@ -852,5 +852,84 @@ set(saved==="1");b.addEventListener("click",function(){set(b.getAttribute("aria-
   });
 })();
 </script>
+<script id="bis-analytics-js">
+/* Born in Space section & click tracking via GoatCounter (zero cookies, zero slowdown). */
+(function(){
+  var seen={};
+  function send(path,title){
+    try{
+      if(window.goatcounter&&typeof window.goatcounter.count==="function"){
+        window.goatcounter.count({path:path,title:title,event:true});
+      }
+    }catch(e){}
+  }
+  function sendOnce(path,title){
+    if(seen[path])return;
+    seen[path]=true;
+    send(path,title);
+  }
+
+  /* 1. Track clicks on key links & buttons (TalkShoe, Chat, Space Art, Space Constitution, Jukebox nav) */
+  document.addEventListener("click",function(ev){
+    var el=ev.target&&ev.target.closest?ev.target.closest("a, button, #art figure, #art img"):null;
+    if(!el)return;
+    var href=(el.getAttribute("href")||"").toLowerCase();
+    if(href.indexOf("talkshoe.com/show/")!==-1){
+      send("click/talkshoe-show","Click: TalkShoe Show Page");
+    }else if(href.indexOf("talkshoe.com/conf/call/")!==-1){
+      send("click/talkshoe-live-call","Click: TalkShoe Live Call Room");
+    }else if(href.indexOf("tel:")===0){
+      send("click/radio-phone-callin","Click: Radio Phone Call-In");
+    }else if(href.indexOf("minnit.chat")!==-1){
+      send("click/chat-open-new-tab","Click: Open Chat in New Tab");
+    }else if(href==="#chat"){
+      send("click/nav-chat","Click: Jump to Chat Room");
+    }else if(href==="#art"){
+      send("click/nav-space-art","Click: Jump to Inclusive Space Art");
+    }else if(href==="#charters"){
+      send("click/nav-space-constitution","Click: Jump to Space Constitution");
+    }else if(href==="#listen"){
+      send("click/nav-radio","Click: Jump to Born in Space Radio");
+    }else if(href==="#jukebox-h"||href==="#jukebox"){
+      send("click/nav-jukebox","Click: Jump to Jukebox");
+    }else if(el.closest&&el.closest("#art")){
+      var img=el.tagName==="IMG"?el:el.querySelector("img");
+      var cap=el.closest("figure")&&el.closest("figure").querySelector("figcaption");
+      var label=(cap&&cap.textContent?cap.textContent.trim().slice(0,48):"Space Art Item");
+      var slug=(img&&img.getAttribute("src")?img.getAttribute("src").replace(/^img\//,"").replace(/\.[^.]+$/,""):"item");
+      send("click/space-art/"+slug,"Click Space Art: "+label);
+    }
+  });
+
+  /* 2. Track when visitors scroll into major sections (once per visit) */
+  if("IntersectionObserver" in window){
+    var sections=[
+      {id:"art",path:"view/space-art",title:"Viewed: Inclusive Space Art"},
+      {id:"charters",path:"view/space-constitution",title:"Viewed: Space Constitution & Charters"},
+      {id:"listen",path:"view/radio-talkshoe",title:"Viewed: Born in Space Radio"},
+      {id:"jukebox",path:"view/jukebox",title:"Viewed: Born in Space Jukebox"},
+      {id:"chat",path:"view/chat-room",title:"Viewed: Born in Space Chat Room"}
+    ];
+    var io=new IntersectionObserver(function(entries){
+      for(var i=0;i<entries.length;i++){
+        if(entries[i].isIntersecting){
+          var id=entries[i].target.id;
+          for(var j=0;j<sections.length;j++){
+            if(sections[j].id===id){
+              sendOnce(sections[j].path,sections[j].title);
+              io.unobserve(entries[i].target);
+              break;
+            }
+          }
+        }
+      }
+    },{threshold:0.25});
+    for(var k=0;k<sections.length;k++){
+      var node=document.getElementById(sections[k].id);
+      if(node)io.observe(node);
+    }
+  }
+})();
+</script>
 </body>
 </html>

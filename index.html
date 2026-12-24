@@ -76,6 +76,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 .rby-note{color:var(--muted);margin:.8rem 0 0}
 @media (min-width:760px){.rby-card{grid-template-columns:340px 1fr;padding:1.8rem 2rem;gap:2.2rem}}
 @media (forced-colors:active){.rby-card,.rby-card video{border:2px solid ButtonText}}
+/* Lyrics & transcript for Rock Back to You (added Dec 24 2026) */
+.rby-lyrics{background:var(--elevated);border:2px solid var(--accent);border-radius:var(--radius);padding:1.3rem 1.5rem;margin-top:1.4rem;max-width:58rem;color:var(--fg)}
+.rby-lyrics h3{margin:0 0 .3rem;color:var(--accent)}
+.rby-lyrics .rby-lyrics-by{margin:0 0 1rem;color:var(--muted)}
+.rby-lyrics h4{margin:1.2rem 0 .3rem;font-size:1.05rem;color:var(--accent)}
+.rby-lyrics p.rby-verse{margin:0;font-size:1.2rem;line-height:1.8;color:var(--fg)}
+.rby-note-cc{color:var(--muted);margin:.8rem 0 0}
+@media (forced-colors:active){.rby-lyrics{border:2px solid ButtonText}}
 </style>
 </head>
 <body>
@@ -147,17 +155,71 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
     <div class="rby-card">
       <video controls playsinline preload="metadata" poster="media/rock-back-to-you-cover.jpg" width="1080" height="1920" aria-label="Rock Back to You music video by Les Paul Morgan, 45 seconds">
         <source src="media/rock-back-to-you.mp4" type="video/mp4">
+        <track kind="captions" src="media/rock-back-to-you.vtt" srclang="en" label="English captions" default>
         <p>Your browser cannot play this video. <a href="media/rock-back-to-you.mp4">Open the Rock Back to You video file</a> instead.</p>
       </video>
       <div>
         <p class="rby-caption">Les Paul Morgan, brain aneurysm and brain injury survivor, created &ldquo;Rock Back to You&rdquo; for you. Join us on Dream Catchers live on Born in Space Radio.</p>
         <p class="rby-note">Press the play button on the video to watch. It is about 45 seconds long and never starts on its own.</p>
+        <p class="rby-note-cc">To see captions on the video, press the CC button on the video player. The full song lyrics are written out below the video.</p>
         <div class="btns">
           <a class="btn" href="https://x.com/i/status/2135563427275768085" target="_blank" rel="noopener noreferrer">View &amp; Share on X<span class="sr-only"> (opens in a new tab)</span></a>
           <a class="btn ghost" href="#jukebox-h">&#9835; Go to the Jukebox</a>
         </div>
       </div>
     </div>
+  <div class="rby-lyrics" id="rock-back-to-you-lyrics" aria-labelledby="rby-lyrics-h">
+    <h3 id="rby-lyrics-h">Lyrics &amp; Transcript &mdash; &ldquo;Rock Back to You&rdquo;</h3>
+    <p class="rby-lyrics-by">Original song by Les Paul Morgan. These are the full lyrics of the song. The 45-second video above shows the end of the pre-chorus and the first chorus.</p>
+    <h4>Verse 1</h4>
+    <p class="rby-verse">Four fifty in the afternoon<br>
+    I&rsquo;m lying in my bed having a screaming migraine going boom boom boom.<br>
+    ice pick migraine, cluster headache, shooting pains all abound<br>
+    as I lay here in my bed one of the scream to kill this ringing sound.<br>
+    A headache pounds inside my brain<br>
+    I don&rsquo;t know what to do<br>
+    With all this pain, this ache<br>
+    An aneurysm in my brain<br>
+    A cerebral hemorrhage<br>
+    Blind in one eye again</p>
+    <h4>Pre-Chorus</h4>
+    <p class="rby-verse">Craniotomy, oxygen<br>
+    An air supply to keep me here<br>
+    What am I supposed to do<br>
+    To rock back to you</p>
+    <h4>Chorus</h4>
+    <p class="rby-verse">My head is hurting, bad, so bad<br>
+    Splitting my brain, tearing me apart<br>
+    Then you sing a song deep in my heart<br>
+    Rock and roll, and play for me<br>
+    Make a little song that tells it all<br>
+    I&rsquo;m hurting bad, that&rsquo;s why I sing<br>
+    I&rsquo;m still alive, still holding on<br>
+    Rock back to you, through all this pain</p>
+    <h4>Verse 2</h4>
+    <p class="rby-verse">Something shifts beneath the bed<br>
+    My head hurts worse than I can say<br>
+    My eyes feel like they&rsquo;re falling out<br>
+    My ears ring through another day<br>
+    I try to breathe, I try to stay<br>
+    And hear your song come carrying<br>
+    Through all the hurt inside my head<br>
+    Your voice still brings me back again</p>
+    <h4>Bridge</h4>
+    <p class="rby-verse">The room goes dark around my eyes<br>
+    The ceiling fades, the sirens call<br>
+    But every note you send to me<br>
+    Still gives me strength to face it all</p>
+    <h4>Chorus (final)</h4>
+    <p class="rby-verse">My head is hurting, bad, so bad<br>
+    Splitting my brain, tearing me apart<br>
+    Then you sing a song deep in my heart<br>
+    Rock and roll, and play for me<br>
+    Make a little song that tells it all<br>
+    I&rsquo;m hurting bad, that&rsquo;s why I sing<br>
+    I&rsquo;m still alive, still holding on<br>
+    Rock back to you, through all this pain</p>
+  </div>
   </div>
 </section>
 

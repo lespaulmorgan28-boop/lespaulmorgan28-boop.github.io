@@ -70,3 +70,5 @@ Disallow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://lespaulmorgan28-boop.github.io/sitemap.xml

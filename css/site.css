@@ -194,3 +194,10 @@ button.chat-btn, .chat-btn[disabled]{display:inline-flex;align-items:center;just
 .transcript-note{margin-top:1rem;max-width:42rem}
 /* Visible focus already global; make sure disabled buttons aren't focus traps that look active */
 button.chat-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* Clear, high-contrast button for opening the chat */
+#chat a.chat-btn.chat-open{display:flex;flex-direction:column;gap:.15rem;width:100%;max-width:30rem;min-height:64px;padding:.8rem 1.2rem;background:var(--accent);color:var(--bg);border:2px solid var(--accent);font-size:1.25rem;line-height:1.25;text-align:center;text-decoration:none;cursor:pointer}
+#chat .chat-open-note{font-size:1rem;font-weight:400}
+#chat a.chat-btn.chat-open:hover{text-decoration:underline}
+#chat a.chat-btn.chat-open:focus-visible{outline:4px solid var(--fg);outline-offset:4px}
+@media(forced-colors:active){#chat a.chat-btn.chat-open{border-color:LinkText}}

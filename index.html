@@ -159,6 +159,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 #todays-feature.reveal{opacity:1!important;transform:none!important}
 .feature-box{max-width:64rem;margin:0 auto;padding:1.25rem;border:2px solid var(--accent);border-radius:16px;background:var(--surface);color:var(--fg);overflow-wrap:anywhere}
 .feature-box h2{font-size:1.45rem;margin:0 0 1rem;color:var(--accent)}
+.feature-box .feature-intro{margin:0 0 1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.feature-box .feature-label{display:inline-block;margin:0 0 .5rem;padding:.2rem .75rem;border:2px solid var(--accent);border-radius:999px;color:var(--accent);font-size:1rem;font-weight:700}
 .feature-box h3{font-size:1.8rem;line-height:1.25;margin:0 0 .75rem}
 .feature-box p{color:var(--fg);font-size:1.15rem;line-height:1.5}
 .feature-picture{margin:0 0 1rem}
@@ -248,13 +250,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
   <div class="wrap">
     <div class="feature-box">
       <h2 id="todays-feature-h">Today's Feature</h2>
+      <p class="feature-intro">Born in Space shares my personal story as a brain injury survivor, disability advocate, and space lover, while my radio shows — Dream Catchers and my other independent living shows — are for our community of people with disabilities.</p>
       <div id="feature-content" aria-live="polite" aria-atomic="true">
         <div id="feature-picture-wrap" class="feature-picture">
           <img id="feature-picture" src="img/born-in-space-2550-moon-dust.jpg" width="1200" height="630" loading="lazy" alt="Les Paul Morgan&#x27;s Les Paul 2550 guitar resting in moon dust as the Earth rises">
         </div>
         <div class="feature-text">
+          <p id="feature-label" class="feature-label">My story</p>
           <h3 id="feature-title">Born in Space art</h3>
-          <p id="feature-description">See space, guitars, and music come together in my art.</p>
+          <p id="feature-description">Born in Space art brings together my love of space, music, and playing guitar.</p>
           <a id="feature-link" class="feature-link" href="#born-in-space">See Born in Space Art</a>
         </div>
       </div>
@@ -1408,7 +1412,7 @@ set(saved==="1");b.addEventListener("click",function(){set(b.getAttribute("aria-
 </script>
 <script id="todays-feature-js">
 (function(){
- var themes=[{"title": "Born in Space art", "text": "See space, guitars, and music come together in my art.", "button": "See Born in Space Art", "href": "#born-in-space", "img": "img/born-in-space-2550-moon-dust.jpg", "alt": "Les Paul Morgan's Les Paul 2550 guitar resting in moon dust as the Earth rises", "w": 1200, "h": 630}, {"title": "Disability art", "text": "This art welcomes people with every kind of disability. You belong here.", "button": "See Disability Art", "href": "#art", "img": "img/gallery-map.jpg", "alt": "The map they said I lost: bright stars connected by thin lines over a dark lunar horizon, like a neural map.", "w": 1728, "h": 1152}, {"title": "Advocacy", "text": "Listen to my Dream Catchers show about speaking up for disability rights and accommodations.", "button": "Go to the Advocacy Show", "href": "#show-advocacy"}, {"title": "Peer support", "text": "Dream Catchers is about survivors supporting one another. Come read about Dream Catchers.", "button": "See Dream Catchers", "href": "#dream-catchers"}, {"title": "Disability rights", "text": "The Americans with Disabilities Act protects our rights. People with disabilities deserve access and a say in their own lives.", "button": "See Disability Rights", "href": "#access"}];
+ var themes=[{"title": "Born in Space art", "text": "Born in Space art brings together my love of space, music, and playing guitar.", "button": "See Born in Space Art", "href": "#born-in-space", "img": "img/born-in-space-2550-moon-dust.jpg", "alt": "Les Paul Morgan's Les Paul 2550 guitar resting in moon dust as the Earth rises", "w": 1200, "h": 630, "label": "My story"}, {"title": "Disability art", "text": "This art comes from my life as a brain injury survivor and welcomes people with every kind of disability.", "button": "See Disability Art", "href": "#art", "img": "img/gallery-map.jpg", "alt": "The map they said I lost: bright stars connected by thin lines over a dark lunar horizon, like a neural map.", "w": 1728, "h": 1152, "label": "My story"}, {"title": "Advocacy", "text": "On this Dream Catchers radio show, our community talks about standing up for disability rights and accommodations.", "button": "Go to the Advocacy Show", "href": "#show-advocacy", "label": "Our community"}, {"title": "Peer support", "text": "Dream Catchers and my other independent living radio shows are where people with disabilities can support one another.", "button": "See Dream Catchers", "href": "#dream-catchers", "label": "Our community"}, {"title": "Disability rights", "text": "Our community stands together for disability rights and independent living. Everyone deserves access and a say in their own life.", "button": "See Disability Rights", "href": "#access", "label": "Our community"}];
  var now=new Date();
  var day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
  var index=((day%themes.length)+themes.length)%themes.length;
@@ -1418,6 +1422,7 @@ set(saved==="1");b.addEventListener("click",function(){set(b.getAttribute("aria-
  var link=document.getElementById("feature-link");
  function render(){
   var t=themes[index];
+  document.getElementById("feature-label").textContent=t.label;
   document.getElementById("feature-title").textContent=t.title;
   document.getElementById("feature-description").textContent=t.text;
   link.textContent=t.button;

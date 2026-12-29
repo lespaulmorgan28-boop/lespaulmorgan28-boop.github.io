@@ -105,6 +105,19 @@ html.easy-read p,html.easy-read li{line-height:1.75}
 .juke .juke-noscript{margin-top:1rem}
 .juke-jump{margin-top:1.2rem}
 @media (forced-colors:active){.juke .juke-play,.juke .juke-next,.juke .juke-track{border:2px solid ButtonText}}
+.juke [hidden]{display:none!important}
+.juke .juke-save-area{margin-top:1rem}
+.juke .juke-choice{width:100%;min-height:60px;padding:.65rem .8rem;border:2px solid var(--accent);border-radius:12px;background:var(--surface);color:var(--fg);font-size:1.15rem;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.juke .juke-choice[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.juke #juke-save{background:var(--accent);color:var(--bg);font-size:1.3rem;min-height:64px}
+.juke-save-area p{margin:.5rem 0 0;font-size:1rem;line-height:1.45;color:var(--fg)}
+.juke-save-area p:empty{display:none}
+.juke .juke-views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:1.2rem 0 .8rem}
+.juke .juke-collection{margin-top:.8rem}
+.juke .juke-saved-row{display:grid;gap:.4rem;padding-bottom:.7rem;border-bottom:1px solid var(--border)}
+#juke-saved-empty{font-size:1.1rem;color:var(--fg);margin:1rem 0}
+@media(max-width:600px){.juke .juke-views{grid-template-columns:repeat(2,minmax(0,1fr))}.juke .juke-views [data-juke-view="saved"]{grid-column:1/-1}}
+@media(forced-colors:active){.juke .juke-choice{border:2px solid ButtonText}.juke .juke-choice[aria-pressed="true"]{border:4px solid Highlight}}
 /* WCAG 2.1 AA keyboard focus & reduced-motion support */
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffd86b;outline-offset:3px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -630,6 +643,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
         <button type="button" class="juke-next" id="juke-next" aria-label="Next track"><span aria-hidden="true">&#9193;</span> Next Track</button>
       </div>
       <p class="juke-now" id="juke-now" aria-live="polite">Ready to play. Song 1 of 30: Rock Back to You (Remix).</p>
+      <div id="juke-extras" hidden>
+        <div class="juke-save-area">
+          <button type="button" id="juke-save" class="juke-choice" aria-describedby="juke-save-note">Save This Song</button>
+          <p id="juke-save-note">Saved songs stay on this device only, in this browser.</p>
+          <p id="juke-save-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="juke-views" role="group" aria-label="Choose a song list">
+          <button type="button" class="juke-choice" data-juke-view="start" aria-pressed="true" aria-controls="juke-list-start">Start Here</button>
+          <button type="button" class="juke-choice" data-juke-view="all" aria-pressed="false" aria-controls="juke-list-all">All Songs</button>
+          <button type="button" class="juke-choice" data-juke-view="saved" aria-pressed="false" aria-controls="juke-list-saved">My Saved Songs</button>
+        </div>
+      </div>
+      <ol class="juke-tracks juke-collection" id="juke-list-start" aria-label="Start Here" hidden></ol>
+      <div id="juke-list-saved" hidden>
+        <p id="juke-saved-empty">You have no saved songs yet. Press Save This Song to keep one here.</p>
+        <ol class="juke-tracks juke-collection" id="juke-saved-list" aria-label="My Saved Songs"></ol>
+      </div>
+      <div id="juke-list-all">
       <p class="juke-tracks-h" id="juke-tracks-h">Pick a song</p>
       <ol class="juke-tracks" aria-labelledby="juke-tracks-h">
         <li><button type="button" class="juke-track" data-track="0" aria-current="true"><span class="juke-num" aria-hidden="true">1</span><span>Rock Back to You (Remix) <span class="sr-only">(4 minutes 14 seconds)</span></span></button></li>
@@ -663,6 +694,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
         <li><button type="button" class="juke-track" data-track="28"><span class="juke-num" aria-hidden="true">29</span><span>Closer to Jazz — Jazz <span class="sr-only">(2 minutes 23 seconds)</span></span></button></li>
         <li><button type="button" class="juke-track" data-track="29"><span class="juke-num" aria-hidden="true">30</span><span>Running Waters — Acoustic <span class="sr-only">(2 minutes 18 seconds)</span></span></button></li>
       </ol>
+      </div>
       <div class="juke-vol">
         <label for="juke-volume">Volume</label>
         <input type="range" id="juke-volume" min="0" max="100" step="5" value="80">
@@ -937,6 +969,7 @@ set(saved==="1");b.addEventListener("click",function(){set(b.getAttribute("aria-
     countedIdx=-1;
     audio.src=tracks[current].src;
     mark();
+    updateSave();
   }
   function play(){
     wantPlay=true;
@@ -958,9 +991,7 @@ set(saved==="1");b.addEventListener("click",function(){set(b.getAttribute("aria-
     started=true;
     play();
   });
-  nextBtn.addEventListener("click",function(){
-    goTo(current+1, true);
-  });
+  nextBtn.addEventListener("click",function(){advance();});
   for(var b=0;b<trackBtns.length;b++){
     (function(btn){
       btn.addEventListener("click",function(){
@@ -982,7 +1013,7 @@ set(saved==="1");b.addEventListener("click",function(){set(b.getAttribute("aria-
   });
   audio.addEventListener("ended",function(){
     advancing=true;
-    goTo(current+1,true);
+    advance();
   });
   audio.addEventListener("error",function(){
     if(!started)return;
@@ -993,6 +1024,153 @@ set(saved==="1");b.addEventListener("click",function(){set(b.getAttribute("aria-
     var v=parseInt(vol.value,10);
     if(!isNaN(v))audio.volume=Math.max(0,Math.min(1,v/100));
   });
+  var storageKey="bis-saved-songs";
+  var startHere=[
+    "audio/rock-back-to-you-remix.mp3",
+    "audio/she-smiling-shes-shining-remix.mp3",
+    "audio/zippy-pop-song-remix.mp3",
+    "audio/smiling-at-me.mp3",
+    "audio/feel-good-rock.mp3"
+  ];
+  var savedSongs=[], view="all", removedNext=null;
+  var saveBtn=document.getElementById("juke-save");
+  var saveStatus=document.getElementById("juke-save-status");
+  var startList=document.getElementById("juke-list-start");
+  var savedList=document.getElementById("juke-saved-list");
+  var viewButtons=box.querySelectorAll("[data-juke-view]");
+
+  function indexOfSong(src){
+    for(var i=0;i<tracks.length;i++)if(tracks[i].src===src)return i;
+    return -1;
+  }
+  function readSaved(){
+    try{
+      var data=JSON.parse(localStorage.getItem(storageKey)||"[]");
+      if(!Array.isArray(data))data=[];
+      savedSongs=data.filter(function(src,i){return typeof src==="string"&&indexOfSong(src)>=0&&data.indexOf(src)===i;});
+    }catch(e){savedSongs=[];}
+  }
+  function activeSongs(){return view==="start"?startHere:savedSongs;}
+  function advance(){
+    if(view==="all"){
+      goTo(current+1,true);
+      return;
+    }
+    var list=activeSongs(), pos=list.indexOf(tracks[current].src), target;
+    if(!list.length){
+      // Stop rather than start a song outside the saved list.
+      wantPlay=false;advancing=false;
+      audio.pause();
+      setPlayButton(false);
+      now.textContent="No saved songs left. "+label(current)+". Press Play to listen again, or choose another song list.";
+      return;
+    }
+    if(pos>=0)target=list[(pos+1)%list.length];
+    else if(removedNext&&list.indexOf(removedNext)>=0)target=removedNext;
+    else target=list[0];
+    removedNext=null;
+    goTo(indexOfSong(target),true);
+  }
+
+  function updateSave(){
+    var isSaved=savedSongs.indexOf(tracks[current].src)>=0;
+    saveBtn.textContent=isSaved?"Remove This Song":"Save This Song";
+    saveBtn.setAttribute("aria-label",(isSaved?"Remove This Song: ":"Save This Song: ")+tracks[current].title);
+  }
+  function persist(){
+    try{
+      localStorage.setItem(storageKey,JSON.stringify(savedSongs));
+      return true;
+    }catch(e){return false;}
+  }
+  function changeSaved(src){
+    var pos=savedSongs.indexOf(src), message;
+    var title=tracks[indexOfSong(src)].title;
+    if(pos>=0){
+      if(src===tracks[current].src){
+        removedNext=savedSongs.length>1?savedSongs[(pos+1)%savedSongs.length]:null;
+      }
+      savedSongs.splice(pos,1);
+      message="Removed: "+title+".";
+    }else{
+      savedSongs.push(src);
+      message="Saved: "+title+".";
+    }
+    if(!persist())message=message+" This browser could not remember the change for your next visit.";
+    saveStatus.textContent=message;
+    updateSave();
+    renderSaved();
+  }
+  function songButton(src,num){
+    var i=indexOfSong(src);
+    var btn=document.createElement("button");
+    btn.type="button";
+    btn.className="juke-track";
+    btn.setAttribute("data-track",String(i));
+    var n=document.createElement("span");
+    n.className="juke-num";n.setAttribute("aria-hidden","true");n.textContent=String(num);
+    var title=document.createElement("span");title.textContent=tracks[i].title;
+    btn.appendChild(n);btn.appendChild(title);
+    if(i===current)btn.setAttribute("aria-current","true");
+    btn.addEventListener("click",function(){
+      if(i===current&&!audio.paused)return;
+      goTo(i,true);
+    });
+    return btn;
+  }
+  function renderSaved(){
+    savedList.textContent="";
+    savedSongs.forEach(function(src,n){
+      var li=document.createElement("li");
+      li.className="juke-saved-row";
+      li.appendChild(songButton(src,n+1));
+      var remove=document.createElement("button");
+      remove.type="button";remove.className="juke-choice";
+      remove.textContent="Remove Song";
+      remove.setAttribute("aria-label","Remove Song: "+tracks[indexOfSong(src)].title);
+      remove.addEventListener("click",function(){
+        changeSaved(src);
+        var next=savedList.children[Math.min(n,savedList.children.length-1)];
+        if(next)next.querySelector(".juke-track").focus({preventScroll:true});
+        else box.querySelector('[data-juke-view="saved"]').focus({preventScroll:true});
+      });
+      li.appendChild(remove);savedList.appendChild(li);
+    });
+    document.getElementById("juke-saved-empty").hidden=savedSongs.length>0;
+  }
+  function showView(nextView){
+    view=nextView;
+    for(var i=0;i<viewButtons.length;i++){
+      viewButtons[i].setAttribute("aria-pressed",String(viewButtons[i].getAttribute("data-juke-view")===view));
+    }
+    document.getElementById("juke-list-start").hidden=view!=="start";
+    document.getElementById("juke-list-all").hidden=view!=="all";
+    document.getElementById("juke-list-saved").hidden=view!=="saved";
+  }
+  var originalMark=mark;
+  mark=function(){
+    originalMark();
+    var extra=box.querySelectorAll(".juke-collection .juke-track");
+    for(var i=0;i<extra.length;i++){
+      if(parseInt(extra[i].getAttribute("data-track"),10)===current)extra[i].setAttribute("aria-current","true");
+      else extra[i].removeAttribute("aria-current");
+    }
+  };
+  startHere.forEach(function(src,n){
+    var li=document.createElement("li");
+    li.appendChild(songButton(src,n+1));startList.appendChild(li);
+  });
+  saveBtn.addEventListener("click",function(){changeSaved(tracks[current].src);});
+  for(var v=0;v<viewButtons.length;v++){
+    viewButtons[v].addEventListener("click",function(){showView(this.getAttribute("data-juke-view"));});
+  }
+  window.addEventListener("storage",function(e){
+    if(e.key===storageKey||e.key===null){readSaved();updateSave();renderSaved();}
+  });
+  readSaved();updateSave();renderSaved();
+  document.getElementById("juke-extras").hidden=false;
+  showView("start");
+
 })();
 </script>
 <script id="bis-analytics-js">

@@ -139,6 +139,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 .rby-note-cc{color:var(--muted);margin:.8rem 0 0}
 @media (forced-colors:active){.rby-lyrics{border:2px solid ButtonText}}
 </style>
+<style id="show-archive-css">
+.show-archive{margin:2rem 0;max-width:52rem;scroll-margin-top:1rem}
+.show-archive h3{margin-bottom:.6rem}
+.archive-show{margin-top:1.2rem;padding:1.1rem;border:2px solid var(--accent);border-radius:14px;background:var(--surface);color:var(--fg);overflow-wrap:anywhere}
+.archive-show h4{font-size:1.45rem;line-height:1.3;margin:.2rem 0 .6rem}
+.archive-show p{margin:.5rem 0;color:var(--fg)}
+.archive-show .archive-series{font-weight:700}
+.archive-play{display:block;width:100%;min-height:64px;margin:1rem 0 .8rem;padding:.6rem 1rem;border-radius:12px;font:inherit;font-weight:700;font-size:1.3rem;cursor:pointer;background:var(--accent);color:var(--bg);border:2px solid var(--accent)}
+.archive-play[hidden]{display:none}
+.archive-play:focus-visible{outline:4px solid var(--fg);outline-offset:4px}
+.archive-audio{display:block;width:100%;min-height:54px}
+.archive-show .archive-status:empty{display:none}
+@media(forced-colors:active){.archive-play{border:2px solid ButtonText}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -282,7 +296,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
     <p class="eyebrow">The show and the support group</p>
     <h2 id="dc-h">Dream Catchers</h2>
     <p class="lead" style="margin-top:1.2rem">The flagship. Survivor stories, music, and a place to call in — hosted weekly for years. This is the show that has been with me the longest.</p>
-    <p>Dream Catchers began as a support group I co-founded in 1999, for brain injury, spinal cord injury, and anyone walking that road. The radio show carried that same house onto the air. Radio shows are coming soon. See the <a href="#listen">Listen</a> section further down this page.</p>
+    <p>Dream Catchers began as a support group I co-founded in 1999, for brain injury, spinal cord injury, and anyone walking that road. The radio show carried that same house onto the air. You can hear previous shows in the <a href="#show-archive">Show Archive</a> further down this page.</p>
     <p>This is the radio show.</p>
     <div class="dc-show-topics" style="margin-top:1.6rem;max-width:42rem">
       <h3 id="dc-topics-h">Dream Catchers on Born in Space — Show Topics</h3>
@@ -579,7 +593,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
   <div class="wrap">
     <div class="grid2">
       <div>
-        <p class="eyebrow">Radio shows coming soon</p>
+        <p class="eyebrow">Listen to previous radio shows</p>
         <h2 id="listen-h">Survivor-led. Survivor-run.</h2>
         <p class="lead" style="margin-top:1.2rem">I have been on the air with my own shows for 16.5–17+ continuous years. Dream Catchers. Empowerment Zone. The largest support group on Earth, as we used to say, because it lived on the air.</p>
       </div>
@@ -588,6 +602,30 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
         <figcaption>The old shows still live. Every one of them keeps me in the room with you.</figcaption>
       </figure>
     </div>
+    <div id="show-archive" class="show-archive" role="region" aria-labelledby="show-archive-h">
+      <h3 id="show-archive-h">Show Archive</h3>
+      <p>An archive of my previous shows that you can listen to anytime.</p>
+      <p class="archive-meta">These are older recordings, and you may hear the name of the original radio network in them.</p>
+      <article class="archive-show" aria-labelledby="archive-show-1">
+        <p class="archive-series">Dream Catchers</p>
+        <h4 id="archive-show-1">Advocating for real changes now!</h4>
+        <p class="archive-meta"><time datetime="2020-02-26">February 26, 2020</time> · Length: 1 hour 14 minutes</p>
+        <p>Les talks about disability rights, the ADA, and accommodations, including how a computer and internet access gave him more freedom.</p>
+        <button type="button" class="archive-play" aria-controls="archive-audio-1" aria-label="Play Show: Advocating for real changes now!" hidden>▶ Play Show</button>
+        <audio id="archive-audio-1" class="archive-audio" controls preload="none" src="audio/dream-catchers-advocating-for-real-changes-now.mp3" aria-label="Advocating for real changes now!, February 26, 2020">Your browser cannot play this recording. <a href="audio/dream-catchers-advocating-for-real-changes-now.mp3">Open the recording</a>.</audio>
+        <p class="archive-status" role="status" aria-live="polite"></p>
+      </article>
+      <article class="archive-show" aria-labelledby="archive-show-2">
+        <p class="archive-series">Dream Catchers</p>
+        <h4 id="archive-show-2">Aneurysm show is coming</h4>
+        <p class="archive-meta"><time datetime="2018-06-06">June 6, 2018</time> · Length: 2 hours 6 minutes</p>
+        <p>Les introduces his new show about brain aneurysms and talks about surviving brain aneurysms.</p>
+        <button type="button" class="archive-play" aria-controls="archive-audio-2" aria-label="Play Show: Aneurysm show is coming" hidden>▶ Play Show</button>
+        <audio id="archive-audio-2" class="archive-audio" controls preload="none" src="audio/dream-catchers-aneurysm-show-is-coming.mp3" aria-label="Aneurysm show is coming, June 6, 2018">Your browser cannot play this recording. <a href="audio/dream-catchers-aneurysm-show-is-coming.mp3">Open the recording</a>.</audio>
+        <p class="archive-status" role="status" aria-live="polite"></p>
+      </article>
+    </div>
+
     <ul class="cards two">
       <li class="card flagship"><span class="tag">Flagship radio show</span><h3>Dream Catchers</h3><p>The flagship. Survivor stories, music, and a place to call in — hosted weekly for years.</p><p>This is the radio show.</p></li>
       <li class="card"><h3>Empowerment Zone</h3><p>Disability rights are civil rights. Independent living, the ADA, and how we take charge of our own destinies.</p></li>
@@ -602,7 +640,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
     </div>
 
     <h3 style="margin-top:3rem">Dream Catchers and my other shows.</h3>
-    <p style="margin-top:.8rem;max-width:42rem">Dream Catchers. Empowerment Zone. Aneurysm Hour. Disability Roundtable. My shows. Hours of advocacy, music, and friends from the disability community. New ways to listen are coming soon, so check back here.</p>
+    <p style="margin-top:.8rem;max-width:42rem">Dream Catchers. Empowerment Zone. Aneurysm Hour. Disability Roundtable. My shows. Hours of advocacy, music, and friends from the disability community. Two previous shows are available in the Show Archive above.</p>
     <p class="transcript-note" id="listen-transcript">Written transcripts of the shows are coming soon.</p>
     <ul class="links">
     </ul>
@@ -861,7 +899,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
     </script>
     <p id="privacy-note" style="margin-top:1.25rem">This site uses Abacus and GoatCounter to count visits, some clicks, song plays, and sections viewed, to help me see how the site is used.</p>
     <div id="accessibility-statement" style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.18);font-size:.9rem;line-height:1.55">
-      <p><strong>Accessibility Statement:</strong> Born in Space is designed with the WCAG 2.1 Level AA accessibility standard in mind — including high contrast, keyboard focus highlights, screen-reader landmarks, descriptive image text, reduced-motion support, and no auto-playing audio. Spoken radio episodes added here will include plain-text transcripts. If you ever run into an accessibility barrier, please let Les know in the <a href="#chat">Born in Space chat room</a>.</p>
+      <p><strong>Accessibility Statement:</strong> Born in Space is designed with the WCAG 2.1 Level AA accessibility standard in mind — including high contrast, keyboard focus highlights, screen-reader landmarks, descriptive image text, reduced-motion support, and no auto-playing audio. The two archived radio shows do not have written transcripts yet. If you ever run into an accessibility barrier, please let Les know in the <a href="#chat">Born in Space chat room</a>.</p>
     </div>
     <p class="copyright-line" style="font-size:0.8em;margin-top:0.75rem">Copyright 2026 Les Paul Morgan. All rights reserved.</p>
   </div>
@@ -1164,6 +1202,15 @@ set(saved==="1");b.addEventListener("click",function(){set(b.getAttribute("aria-
   for(var v=0;v<viewButtons.length;v++){
     viewButtons[v].addEventListener("click",function(){showView(this.getAttribute("data-juke-view"));});
   }
+  document.addEventListener("play",function(e){
+    var other=e.target;
+    if(other!==audio&&other instanceof HTMLMediaElement){
+      wantPlay=false;advancing=false;
+      if(!audio.paused)audio.pause();
+      setPlayButton(false);
+      if(started)now.textContent="Paused. "+label(current)+". Press Play to keep listening.";
+    }
+  },true);
   window.addEventListener("storage",function(e){
     if(e.key===storageKey||e.key===null){readSaved();updateSave();renderSaved();}
   });
@@ -1250,6 +1297,63 @@ set(saved==="1");b.addEventListener("click",function(){set(b.getAttribute("aria-
       if(node)io.observe(node);
     }
   }
+})();
+</script>
+<script id="show-archive-js">
+(function(){
+ var cards=document.querySelectorAll("#show-archive .archive-show");
+ function stopOthers(active){
+  var media=document.querySelectorAll("audio,video");
+  for(var i=0;i<media.length;i++){
+   if(media[i]!==active&&!media[i].paused)media[i].pause();
+  }
+ }
+ document.addEventListener("play",function(e){
+  var m=e.target;
+  if(!(m instanceof HTMLMediaElement))return;
+  var archive=m.classList.contains("archive-audio");
+  if(archive)stopOthers(m);
+  else{
+   var shows=document.querySelectorAll("#show-archive audio");
+   for(var i=0;i<shows.length;i++)if(!shows[i].paused)shows[i].pause();
+  }
+ },true);
+ for(var i=0;i<cards.length;i++){
+  (function(card){
+   var audio=card.querySelector("audio");
+   var btn=card.querySelector(".archive-play");
+   var status=card.querySelector(".archive-status");
+   var title=card.querySelector("h4").textContent;
+   function update(){
+    var playing=!audio.paused&&!audio.ended;
+    btn.textContent=playing?"Ⅱ Pause Show":"▶ Play Show";
+    btn.setAttribute("aria-label",(playing?"Pause Show: ":"Play Show: ")+title);
+   }
+   function stop(){audio.pause();update();}
+   btn.hidden=false;
+   btn.addEventListener("click",function(){
+    status.textContent="";
+    if(!audio.paused&&!audio.ended){stop();return;}
+    var juke=document.getElementById("juke-audio");
+    if(juke&&!juke.paused){
+     var jp=document.getElementById("juke-play");
+     if(jp)jp.click();
+     juke.pause();
+    }
+    stopOthers(audio);
+    var result=audio.play();
+    if(result&&result.catch)result.catch(function(err){
+     update();
+     if(!err||err.name!=="AbortError")status.textContent="Could not play this show. Try again or use the player below.";
+    });
+   });
+   ["play","pause","ended"].forEach(function(name){audio.addEventListener(name,update);});
+   audio.addEventListener("error",function(){
+    update();status.textContent="Could not play this show. Try again later.";
+   });
+   update();
+  })(cards[i]);
+ }
 })();
 </script>
 </body>

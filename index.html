@@ -735,8 +735,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
           <p>30. Running Waters (Acoustic)<br><audio controls preload="none" src="audio/running-waters.mp3">Your browser cannot play this song.</audio></p>
         </div>
       </noscript>
-      <p class="juke-credit"><strong>Tracks 1–10 — Rock Back to You (Remix), She Smiling, She's Shining (Remix), Zippy Pop Song (Remix), Smiling at Me, Western Digital Americana, Sheena My Libra Dancing in the Light (Remix), Still Standing, Cosmic Shake (Remix), Rise Again (Remix) &amp; The Spark that Lights up My Night (Remix):</strong> Original songs by Les Paul Morgan. © 2026 Les Paul Morgan.</p>
-      <p class="juke-credit">Tracks 11–30: Free Creative Commons 4.0 background instrumentals by Jason Shaw on <a href="https://audionautix.com" target="_blank" rel="noopener noreferrer">Audionautix.com<span class="sr-only"> (opens in a new tab)</span></a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0<span class="sr-only"> (opens in a new tab)</span></a>). Several tracks were re-saved at a smaller size so the page stays fast and data-light.</p>
+      <p class="juke-credit"><strong>Original tracks 1–10 (numbered as in All Songs) — Rock Back to You (Remix), She Smiling, She's Shining (Remix), Zippy Pop Song (Remix), Smiling at Me, Western Digital Americana, Sheena My Libra Dancing in the Light (Remix), Still Standing, Cosmic Shake (Remix), Rise Again (Remix) &amp; The Spark that Lights up My Night (Remix):</strong> Original songs by Les Paul Morgan. © 2026 Les Paul Morgan.</p>
+      <p class="juke-credit">Original tracks 11–30 (numbered as in All Songs): Free Creative Commons 4.0 background instrumentals by Jason Shaw on <a href="https://audionautix.com" target="_blank" rel="noopener noreferrer">Audionautix.com<span class="sr-only"> (opens in a new tab)</span></a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0<span class="sr-only"> (opens in a new tab)</span></a>). Several tracks were re-saved at a smaller size so the page stays fast and data-light.</p>
     </div>
 </div>
 </section>
@@ -1030,7 +1030,7 @@ set(saved==="1");b.addEventListener("click",function(){set(b.getAttribute("aria-
     "audio/she-smiling-shes-shining-remix.mp3",
     "audio/zippy-pop-song-remix.mp3",
     "audio/smiling-at-me.mp3",
-    "audio/feel-good-rock.mp3"
+    "audio/western-digital-americana.mp3"
   ];
   var savedSongs=[], view="all", removedNext=null;
   var saveBtn=document.getElementById("juke-save");
@@ -1108,7 +1108,7 @@ set(saved==="1");b.addEventListener("click",function(){set(b.getAttribute("aria-
     btn.className="juke-track";
     btn.setAttribute("data-track",String(i));
     var n=document.createElement("span");
-    n.className="juke-num";n.setAttribute("aria-hidden","true");n.textContent=String(num);
+    n.className="juke-num";n.setAttribute("aria-hidden","true");n.textContent=String(i+1);
     var title=document.createElement("span");title.textContent=tracks[i].title;
     btn.appendChild(n);btn.appendChild(title);
     if(i===current)btn.setAttribute("aria-current","true");

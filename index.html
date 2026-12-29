@@ -153,6 +153,34 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 .archive-show .archive-status:empty{display:none}
 @media(forced-colors:active){.archive-play{border:2px solid ButtonText}}
 </style>
+<style id="todays-feature-css">
+.todays-feature{padding-top:2rem;padding-bottom:2rem}
+#todays-feature,#todays-feature.reveal,#todays-feature *{animation:none!important;transition:none!important}
+#todays-feature.reveal{opacity:1!important;transform:none!important}
+.feature-box{max-width:64rem;margin:0 auto;padding:1.25rem;border:2px solid var(--accent);border-radius:16px;background:var(--surface);color:var(--fg);overflow-wrap:anywhere}
+.feature-box h2{font-size:1.45rem;margin:0 0 1rem;color:var(--accent)}
+.feature-box h3{font-size:1.8rem;line-height:1.25;margin:0 0 .75rem}
+.feature-box p{color:var(--fg);font-size:1.15rem;line-height:1.5}
+.feature-picture{margin:0 0 1rem}
+.feature-picture[hidden],#feature-controls[hidden]{display:none!important}
+.feature-picture img{display:block;width:100%;max-height:320px;height:auto;object-fit:contain;border-radius:10px}
+.feature-link,.feature-box button{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:.75rem 1rem;border-radius:12px;font:inherit;font-size:1.2rem;font-weight:700;line-height:1.3;text-align:center;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.feature-link{background:var(--accent);color:var(--bg);border:2px solid var(--accent);margin-top:1rem}
+.feature-box button{background:transparent;color:var(--fg);border:2px solid var(--accent)}
+.feature-box a:focus-visible,.feature-box button:focus-visible{outline:4px solid var(--fg);outline-offset:4px}
+.feature-controls{margin-top:1rem;display:grid;gap:.4rem;justify-items:center;text-align:center}
+.feature-box #feature-position{margin:0;font-size:1rem}
+#show-advocacy{scroll-margin-top:1rem}
+@media(min-width:760px){
+.feature-box{padding:1.75rem}
+#feature-content.has-picture{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem;align-items:center}
+#feature-content.has-picture .feature-picture{margin:0}
+.feature-controls{grid-template-columns:auto;justify-items:stretch}
+.feature-controls button{width:auto;min-width:12rem;justify-self:start}
+.feature-box #feature-position{text-align:left}
+}
+@media(forced-colors:active){.feature-link,.feature-box button{border:2px solid ButtonText}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -212,6 +240,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
         <a class="btn ghost" href="#jukebox-h">&#9835; Jukebox</a>
       </div>
       <!-- Play a guitar moment: add a clearly labeled play/pause control here once a verified clip of Les playing exists. Never autoplay. Left out for now — no clean verified clip found yet (Feb 5, 2026 episode is talk through the end; 2013 "Rocking and Rapping" has no transcript to confirm a clip is him). -->
+    </div>
+  </div>
+</section>
+
+<section id="todays-feature" class="todays-feature" aria-labelledby="todays-feature-h">
+  <div class="wrap">
+    <div class="feature-box">
+      <h2 id="todays-feature-h">Today's Feature</h2>
+      <div id="feature-content" aria-live="polite" aria-atomic="true">
+        <div id="feature-picture-wrap" class="feature-picture">
+          <img id="feature-picture" src="img/born-in-space-2550-moon-dust.jpg" width="1200" height="630" loading="lazy" alt="Les Paul Morgan&#x27;s Les Paul 2550 guitar resting in moon dust as the Earth rises">
+        </div>
+        <div class="feature-text">
+          <h3 id="feature-title">Born in Space art</h3>
+          <p id="feature-description">See space, guitars, and music come together in my art.</p>
+          <a id="feature-link" class="feature-link" href="#born-in-space">See Born in Space Art</a>
+        </div>
+      </div>
+      <div class="feature-controls" id="feature-controls" hidden>
+        <button type="button" id="feature-next" aria-controls="feature-content" aria-describedby="feature-position">Next</button>
+        <p id="feature-position">1 of 5</p>
+      </div>
     </div>
   </div>
 </section>
@@ -606,7 +656,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
       <h3 id="show-archive-h">Show Archive</h3>
       <p>An archive of my previous shows that you can listen to anytime.</p>
       <p class="archive-meta">These are older recordings, and you may hear the name of the original radio network in them.</p>
-      <article class="archive-show" aria-labelledby="archive-show-1">
+      <article class="archive-show" id="show-advocacy" aria-labelledby="archive-show-1">
         <p class="archive-series">Dream Catchers</p>
         <h4 id="archive-show-1">Advocating for real changes now!</h4>
         <p class="archive-meta"><time datetime="2020-02-26">February 26, 2020</time> · Length: 1 hour 14 minutes</p>
@@ -1354,6 +1404,44 @@ set(saved==="1");b.addEventListener("click",function(){set(b.getAttribute("aria-
    update();
   })(cards[i]);
  }
+})();
+</script>
+<script id="todays-feature-js">
+(function(){
+ var themes=[{"title": "Born in Space art", "text": "See space, guitars, and music come together in my art.", "button": "See Born in Space Art", "href": "#born-in-space", "img": "img/born-in-space-2550-moon-dust.jpg", "alt": "Les Paul Morgan's Les Paul 2550 guitar resting in moon dust as the Earth rises", "w": 1200, "h": 630}, {"title": "Disability art", "text": "This art welcomes people with every kind of disability. You belong here.", "button": "See Disability Art", "href": "#art", "img": "img/gallery-map.jpg", "alt": "The map they said I lost: bright stars connected by thin lines over a dark lunar horizon, like a neural map.", "w": 1728, "h": 1152}, {"title": "Advocacy", "text": "Listen to my Dream Catchers show about speaking up for disability rights and accommodations.", "button": "Go to the Advocacy Show", "href": "#show-advocacy"}, {"title": "Peer support", "text": "Dream Catchers is about survivors supporting one another. Come read about Dream Catchers.", "button": "See Dream Catchers", "href": "#dream-catchers"}, {"title": "Disability rights", "text": "The Americans with Disabilities Act protects our rights. People with disabilities deserve access and a say in their own lives.", "button": "See Disability Rights", "href": "#access"}];
+ var now=new Date();
+ var day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+ var index=((day%themes.length)+themes.length)%themes.length;
+ var content=document.getElementById("feature-content");
+ var pictureWrap=document.getElementById("feature-picture-wrap");
+ var picture=document.getElementById("feature-picture");
+ var link=document.getElementById("feature-link");
+ function render(){
+  var t=themes[index];
+  document.getElementById("feature-title").textContent=t.title;
+  document.getElementById("feature-description").textContent=t.text;
+  link.textContent=t.button;
+  link.setAttribute("href",t.href);
+  if(t.img){
+   picture.setAttribute("src",t.img);
+   picture.setAttribute("alt",t.alt);
+   picture.width=t.w;picture.height=t.h;
+   pictureWrap.hidden=false;
+   content.classList.add("has-picture");
+  }else{
+   pictureWrap.hidden=true;
+   picture.removeAttribute("src");
+   picture.alt="";
+   content.classList.remove("has-picture");
+  }
+  document.getElementById("feature-position").textContent=(index+1)+" of "+themes.length;
+ }
+ render();
+ document.getElementById("feature-next").addEventListener("click",function(){
+  index=(index+1)%themes.length;
+  render();
+ });
+ document.getElementById("feature-controls").hidden=false;
 })();
 </script>
 </body>
